@@ -77,10 +77,17 @@ export namespace OmdbDownloader {
     }
 
     function downloadOmdbDataForMovie(apiKey: string, title?: string, year?: string, imdbId?: string): OmdbResponse {
-        const url = `https://www.omdbapi.com/?apikey=${apiKey}${title ? `&t=${title}` : ''}${year ? `&y=${year}` : ''}${
-            imdbId ? `&i=${imdbId}` : ''
-        }`
-        return JSON.parse(UrlFetchApp.fetch(url).getContentText()) as OmdbResponse
+        return JSON.parse(UrlFetchApp.fetch(buildUrl(apiKey, title, year, imdbId)).getContentText()) as OmdbResponse
+    }
+
+    // OMDb matches on `t=` when it gets both `t=` and `i=`, so a known IMDb ID must go alone, or a newer film
+    // with a common title gets an older namesake's data.
+    export function buildUrl(apiKey: string, title?: string, year?: string, imdbId?: string | null): string {
+        const base = `https://www.omdbapi.com/?apikey=${apiKey}`
+        if (imdbId) {
+            return `${base}&i=${encodeURIComponent(imdbId)}`
+        }
+        return `${base}${title ? `&t=${encodeURIComponent(title)}` : ''}${year ? `&y=${encodeURIComponent(year)}` : ''}`
     }
 
     function toCellValues(omdbData: OmdbResponse): (string | number)[] {
@@ -103,7 +110,9 @@ export namespace OmdbDownloader {
         return string ? string.replace(/, /g, ' | ') : ''
     }
 
-    function getImdbId(imdbLink: string): string | null {
-        return imdbLink.includes('/title/') ? imdbLink.slice(imdbLink.indexOf('/title/') + '/title/'.length, -1) : null
+    // Links come with and without a trailing slash (and sometimes with `/episodes?season=N`).
+    export function getImdbId(imdbLink: string): string | null {
+        const match = /\/title\/(tt\d+)/.exec(imdbLink)
+        return match ? match[1] : null
     }
 }
