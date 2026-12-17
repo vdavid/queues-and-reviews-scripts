@@ -1,6 +1,5 @@
 import { ArticleJsonExporter } from './articles/ArticleJsonExporter'
 import { AylienDownloader } from './articles/AylienDownloader'
-import { GoodreadsDownloader } from './books/GoodreadsDownloader'
 import { ExistDownloader } from './diary/ExistDownloader'
 import { ExistRepository } from './diary/ExistRepository'
 import { LujzaSicknessChecker } from './diary/LujzaSicknessChecker'
@@ -15,7 +14,6 @@ const aylienApplicationID = PropertiesService.getScriptProperties().getProperty(
 const aylienApplicationKey = PropertiesService.getScriptProperties().getProperty('aylienApplicationKey')
 const existUsername = PropertiesService.getScriptProperties().getProperty('existUsername')
 const existPassword = PropertiesService.getScriptProperties().getProperty('existPassword')
-const goodreadsApiKey = PropertiesService.getScriptProperties().getProperty('goodreadsApiKey')
 const omdbApiKey = PropertiesService.getScriptProperties().getProperty('omdbApiKey')
 const geminiApiKey = PropertiesService.getScriptProperties().getProperty('geminiApiKey')
 const queuesAndReviewsUrl = PropertiesService.getScriptProperties().getProperty('queuesAndReviewsUrl')
@@ -29,7 +27,6 @@ function onOpen(): void {
         .addItem('Fill missing movie info for movie queue', 'fillMissingMovieQueueInfo')
         .addItem('Fill missing movie info for movie reviews', 'fillMissingMovieReviewInfo')
         .addItem('Fill missing info for article reviews', 'fillMissingArticleInfo')
-        .addItem('Fill missing info for fiction books', 'fillMissingBookInfo')
         .addItem('Update last 7 days Exist data', 'fillExistDiaryItems')
         .addItem("Check Lujza's sickness for selection", 'checkLujzaSickness')
         // .addItem('Export all articles in JSON', 'exportAllArticlesInJson') // Deployed as a web app here: https://script.google.com/macros/s/AKfycby6iNqW8-KWFiudJqWZEiGR-nRa38sJ0uMDs7-Da4KFlZ4gRKM/exec?limit=5
@@ -61,15 +58,6 @@ function fillMissingArticleInfo(): void {
         2190, // 1-based
         backgroundColor,
         SpreadsheetApp.getActive().getSheetByName('📰⭐')
-    )
-}
-
-function fillMissingBookInfo(): void {
-    GoodreadsDownloader.fillMissingBookInfoOnSheet(
-        goodreadsApiKey,
-        7,
-        backgroundColor,
-        SpreadsheetApp.getActive().getSheetByName('📚f')
     )
 }
 
@@ -119,7 +107,6 @@ global.onOpen = onOpen
 global.fillMissingMovieReviewInfo = fillMissingMovieReviewInfo
 global.fillMissingMovieQueueInfo = fillMissingMovieQueueInfo
 global.fillMissingArticleInfo = fillMissingArticleInfo
-global.fillMissingBookInfo = fillMissingBookInfo
 global.fillExistDiaryItems = fillExistDiaryItems
 global.checkLujzaSickness = checkLujzaSickness
 global.doGet = doGet

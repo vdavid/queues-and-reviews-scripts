@@ -5,7 +5,7 @@ This is a project to automate things around my Queues and Reviews sheet in Googl
 It uses Google Apps Script, TypeScript, pnpm, and Jest. Node is pinned to 26 via mise (`.mise.toml`).
 
 esbuild (with `esbuild-gas-plugin`) bundles everything into a single `dist/Code.js`, which clasp v3 pushes. The
-bundler hoists every entry point (`onOpen`, `doGet`, the `fillMissing…` functions, `fillExistDiaryItems`, and
+bundler hoists every entry point (`onOpen`, `doGet`, the `fillMissing…` functions (movies and articles), `fillExistDiaryItems`, and
 `checkLujzaSickness`) to the global scope that Google Apps Script needs for menus, triggers, and the web app. See
 `build.mjs`.
 
@@ -17,7 +17,6 @@ Uses these inputs from script properties:
 - aylienApplicationKey
 - existUsername
 - existPassword
-- goodreadsApiKey
 - omdbApiKey
 - geminiApiKey
 
@@ -32,7 +31,7 @@ The target spreadsheet is [here](https://docs.google.com/spreadsheets/d/15ccFkUa
 
 ### Books
 
-Uses Goodreads API to get the metadata for books.
+No automation: Goodreads closed its API (no new keys since 2020-12, old keys dead since about 2022), so book rows are filled by hand.
 
 ### Diary
 
